@@ -3,17 +3,17 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:tasky/core/services/preferences_manager.dart';
 import 'package:tasky/models/task_model.dart';
-import 'package:tasky/widgets/task_list_widget.dart';
+import 'package:tasky/core/componants/task_list_widget.dart';
 
-class TasksScreen extends StatefulWidget {
-  const TasksScreen({super.key});
+class CompleteTasksScreen extends StatefulWidget {
+  const CompleteTasksScreen({super.key});
 
   @override
-  State<TasksScreen> createState() => _TasksScreenState();
+  State<CompleteTasksScreen> createState() => _CompleteTasksScreenState();
 }
 
-class _TasksScreenState extends State<TasksScreen> {
-  List<TaskModel> todoTasks = [];
+class _CompleteTasksScreenState extends State<CompleteTasksScreen> {
+  List<TaskModel> completeTasks = [];
   bool isLoading = false;
 
   @override
@@ -27,12 +27,13 @@ class _TasksScreenState extends State<TasksScreen> {
     setState(() {
       isLoading = true;
     });
+
     final finalTask = PreferencesManager().getString('tasks');
     if (finalTask != null) {
       final taskAfterDecode = jsonDecode(finalTask) as List<dynamic>;
       setState(() {
-        todoTasks =
-            taskAfterDecode.map((element) => TaskModel.fromJson(element)).where((element) => !element.isDone).toList();
+        completeTasks =
+            taskAfterDecode.map((element) => TaskModel.fromJson(element)).where((element) => element.isDone).toList();
       });
     }
 
@@ -52,7 +53,7 @@ class _TasksScreenState extends State<TasksScreen> {
       tasks.removeWhere((e) => e.id == id);
 
       setState(() {
-        todoTasks.removeWhere((task) => task.id == id);
+        completeTasks.removeWhere((task) => task.id == id);
       });
 
       final updatedTask = tasks.map((element) => element.toJson()).toList();
@@ -68,7 +69,7 @@ class _TasksScreenState extends State<TasksScreen> {
         Padding(
           padding: const EdgeInsets.all(18.0),
           child: Text(
-            'To Do Tasks',
+            'Completed Tasks',
             style: Theme.of(context).textTheme.labelSmall,
           ),
         ),
@@ -76,12 +77,15 @@ class _TasksScreenState extends State<TasksScreen> {
           child: Padding(
             padding: EdgeInsets.all(16),
             child: isLoading
-                ? Center(child: CircularProgressIndicator())
+                ? Center(
+                    child: CircularProgressIndicator(
+                    value: 20,
+                  ))
                 : TaskListWidget(
-                    tasks: todoTasks,
+                    tasks: completeTasks,
                     onTap: (value, index) async {
                       setState(() {
-                        todoTasks[index!].isDone = value ?? false;
+                        completeTasks[index!].isDone = value ?? false;
                       });
 
                       final allData = PreferencesManager().getString('tasks');
@@ -89,9 +93,8 @@ class _TasksScreenState extends State<TasksScreen> {
                       if (allData != null) {
                         List<TaskModel> allDataList =
                             (jsonDecode(allData) as List).map((element) => TaskModel.fromJson(element)).toList();
-
-                        final int newIndex = allDataList.indexWhere((e) => e.id == todoTasks[index!].id);
-                        allDataList[newIndex] = todoTasks[index!];
+                        final int newIndex = allDataList.indexWhere((e) => e.id == completeTasks[index!].id);
+                        allDataList[newIndex] = completeTasks[index!];
 
                         await PreferencesManager().setString('tasks', jsonEncode(allDataList));
                         _loadTask();
@@ -102,7 +105,6 @@ class _TasksScreenState extends State<TasksScreen> {
                       _deleteTask(id);
                     },
                     onEdit: () {
-                      print("Hello");
                       _loadTask();
                     },
                   ),

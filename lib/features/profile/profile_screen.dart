@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:path_provider/path_provider.dart';
+import 'package:tasky/core/constanst/app_sizes.dart';
 import 'package:tasky/core/services/preferences_manager.dart';
 import 'package:tasky/core/theme/theme_controller.dart';
 import 'package:tasky/core/widgets/custom_svg_picture.dart';
@@ -42,18 +43,18 @@ class _ProfileScreenState extends State<ProfileScreen> {
     return isLoading
         ? Center(child: CircularProgressIndicator())
         : Padding(
-            padding: const EdgeInsets.all(16.0),
+            padding:  EdgeInsets.all(AppSizes.pw16),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Padding(
-                  padding: const EdgeInsets.only(top: 8.0),
+                  padding:  EdgeInsets.only(top:AppSizes.ph8),
                   child: Text(
                     'My Profile',
                     style: Theme.of(context).textTheme.labelSmall,
                   ),
                 ),
-                SizedBox(height: 16),
+                SizedBox(height:AppSizes.ph16 ),
                 Center(
                   child: Column(
                     children: [
@@ -64,7 +65,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                             backgroundImage: userImagePath == null
                                 ? AssetImage('assets/images/person.png')
                                 : FileImage(File(userImagePath!)),
-                            radius: 60,
+                            radius:AppSizes.r60,
                             backgroundColor: Colors.transparent,
                           ),
                           GestureDetector(
@@ -77,21 +78,21 @@ class _ProfileScreenState extends State<ProfileScreen> {
                               });
                             },
                             child: Container(
-                              width: 45,
-                              height: 45,
+                              width:AppSizes.w45,
+                              height:AppSizes.h45,
                               decoration: BoxDecoration(
                                 borderRadius: BorderRadius.circular(100),
                                 color: Theme.of(context).colorScheme.primaryContainer,
                               ),
                               child: Icon(
                                 Icons.camera_alt,
-                                size: 26,
+                                size:AppSizes.r26,
                               ),
                             ),
                           ),
                         ],
                       ),
-                      SizedBox(height: 6),
+                      SizedBox(height:AppSizes.ph6),
                       Text(
                         username,
                         style: Theme.of(context).textTheme.labelSmall,
@@ -103,12 +104,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     ],
                   ),
                 ),
-                SizedBox(height: 24),
+                SizedBox(height:AppSizes.ph24),
                 Text(
                   'Profile Info',
                   style: Theme.of(context).textTheme.labelSmall,
                 ),
-                SizedBox(height: 24),
+                SizedBox(height:AppSizes.ph24),
                 ListTile(
                   onTap: () async {
                     final result = await Navigator.push(context, MaterialPageRoute(
@@ -196,11 +197,11 @@ void showImageSourceDialog(BuildContext context, Function(XFile) selectedFile) {
                 selectedFile(image);
               }
             },
-            padding: EdgeInsets.all(16),
+            padding: EdgeInsets.all(AppSizes.pw16),
             child: Row(
               children: [
                 Icon(Icons.camera_alt),
-                SizedBox(width: 8),
+                SizedBox(width:AppSizes.pw8),
                 Text('Camera'),
               ],
             ),
@@ -213,11 +214,11 @@ void showImageSourceDialog(BuildContext context, Function(XFile) selectedFile) {
                 selectedFile(image);
               }
             },
-            padding: EdgeInsets.all(16),
+            padding: EdgeInsets.all(AppSizes.w16),
             child: Row(
               children: [
                 Icon(Icons.photo_library),
-                SizedBox(width: 8),
+                SizedBox(width:AppSizes.w8 ),
                 Text('Gallery'),
               ],
             ),

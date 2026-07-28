@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
+import 'package:tasky/core/constanst/app_sizes.dart';
 import 'package:tasky/core/services/preferences_manager.dart';
 import 'package:tasky/models/task_model.dart';
 import 'package:tasky/core/componants/task_list_widget.dart';
@@ -66,7 +67,7 @@ class _TasksScreenState extends State<TasksScreen> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Padding(
-          padding: const EdgeInsets.all(18.0),
+          padding:  EdgeInsets.all(AppSizes.pw18),
           child: Text(
             'To Do Tasks',
             style: Theme.of(context).textTheme.labelSmall,
@@ -74,7 +75,7 @@ class _TasksScreenState extends State<TasksScreen> {
         ),
         Expanded(
           child: Padding(
-            padding: EdgeInsets.all(16),
+            padding: EdgeInsets.all(AppSizes.pw16 ),
             child: isLoading
                 ? Center(child: CircularProgressIndicator())
                 : TaskListWidget(

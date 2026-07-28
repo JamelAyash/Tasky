@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:tasky/core/constanst/app_sizes.dart';
 import 'package:tasky/core/theme/theme_controller.dart';
 import 'package:tasky/core/widgets/custom_check_box.dart';
 import 'package:tasky/core/widgets/custom_svg_picture.dart';
@@ -22,7 +23,7 @@ class HighPriorityTasksWidget extends StatelessWidget {
     return Container(
       decoration: BoxDecoration(
         color: Theme.of(context).colorScheme.primaryContainer,
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(AppSizes.r20),
       ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -33,12 +34,12 @@ class HighPriorityTasksWidget extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Padding(
-                  padding: const EdgeInsets.all(16.0),
+                  padding:  EdgeInsets.all(AppSizes.pw16),
                   child: Text(
                     'High Priority Tasks',
                     style: TextStyle(
                       color: Color(0xFF15B86C),
-                      fontSize: 14,
+                      fontSize:AppSizes.sp14,
                     ),
                   ),
                 ),
@@ -89,11 +90,11 @@ class HighPriorityTasksWidget extends StatelessWidget {
               refresh();
             },
             child: Padding(
-              padding: const EdgeInsets.all(16.0),
+              padding:  EdgeInsets.all(AppSizes.pw16),
               child: Container(
-                height: 56,
-                width: 48,
-                padding: EdgeInsets.all(8),
+                height:AppSizes.h56,
+                width:AppSizes.w48,
+                padding: EdgeInsets.all(AppSizes.pw8),
                 decoration: BoxDecoration(
                   color: Theme.of(context).colorScheme.primaryContainer,
                   shape: BoxShape.circle,
@@ -103,8 +104,8 @@ class HighPriorityTasksWidget extends StatelessWidget {
                 ),
                 child: CustomSvgPicture(
                   path: "assets/images/arrow_up_right.svg",
-                  height: 24,
-                  width: 24,
+                  height:AppSizes.h24 ,
+                  width:AppSizes.w24 ,
                 ),
               ),
             ),

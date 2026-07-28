@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
+import 'package:tasky/core/constanst/app_sizes.dart';
 import 'package:tasky/core/services/preferences_manager.dart';
 import 'package:tasky/core/widgets/custom_text_form_field.dart';
 import 'package:tasky/models/task_model.dart';
@@ -28,7 +29,7 @@ class _AddTaskScreenState extends State<AddTaskScreen> {
       appBar: AppBar(title: Text('New Task')),
       body: SafeArea(
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+          padding: EdgeInsets.symmetric(horizontal:AppSizes.pw16 , vertical:AppSizes.ph8 ),
           child: Form(
             key: _key,
             child: Column(
@@ -46,14 +47,14 @@ class _AddTaskScreenState extends State<AddTaskScreen> {
                     return null;
                   },
                 ),
-                SizedBox(height: 20),
+                SizedBox(height:AppSizes.ph20),
                 CustomTextFormField(
                   title: "Task Description",
                   controller: taskDescriptionController,
                   maxLines: 5,
                   hintText: 'Finish onboarding UI and hand off to devs by Thursday.',
                 ),
-                SizedBox(height: 20),
+                SizedBox(height:AppSizes.ph20),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
@@ -73,9 +74,7 @@ class _AddTaskScreenState extends State<AddTaskScreen> {
                 ),
                 Spacer(),
                 ElevatedButton.icon(
-                  style: ElevatedButton.styleFrom(
-                    fixedSize: Size(MediaQuery.of(context).size.width, 40),
-                  ),
+              
                   onPressed: () async {
                     if (_key.currentState?.validate() ?? false) {
                       final taskJson = PreferencesManager().getString('tasks');

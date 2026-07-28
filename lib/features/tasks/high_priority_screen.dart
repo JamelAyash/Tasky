@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
+import 'package:tasky/core/constanst/app_sizes.dart';
 import 'package:tasky/core/services/preferences_manager.dart';
 import 'package:tasky/models/task_model.dart';
 import 'package:tasky/core/componants/task_list_widget.dart';
@@ -71,7 +72,7 @@ class _HighPriorityScreenState extends State<HighPriorityScreen> {
         title: Text('High Priority Tasks'),
       ),
       body: Padding(
-        padding: const EdgeInsets.all(16.0),
+        padding:  EdgeInsets.all(AppSizes.pw16),
         child: isLoading
             ? Center(child: CircularProgressIndicator())
             : TaskListWidget(

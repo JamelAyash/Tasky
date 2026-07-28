@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:tasky/core/constanst/app_sizes.dart';
 import 'package:tasky/core/services/preferences_manager.dart';
 import 'package:tasky/core/widgets/custom_svg_picture.dart';
 import 'package:tasky/models/task_model.dart';
@@ -92,7 +93,7 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       body: Padding(
-        padding: const EdgeInsets.all(16.0),
+        padding:  EdgeInsets.all(AppSizes.pw16),
         child: CustomScrollView(
           slivers: [
             SliverToBoxAdapter(
@@ -106,7 +107,7 @@ class _HomeScreenState extends State<HomeScreen> {
                             ? AssetImage('assets/images/person.png')
                             : FileImage(File(userImagePath!)),
                       ),
-                      SizedBox(width: 8),
+                      SizedBox(width:AppSizes.pw8),
                       Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
@@ -122,7 +123,7 @@ class _HomeScreenState extends State<HomeScreen> {
                       ),
                     ],
                   ),
-                  SizedBox(height: 16),
+                  SizedBox(height:AppSizes.ph16),
                   Text(
                     'Yuhuu ,Your work Is',
                     style: Theme.of(context).textTheme.displayLarge,
@@ -136,13 +137,13 @@ class _HomeScreenState extends State<HomeScreen> {
                       CustomSvgPicture.withoutColor(path: 'assets/images/waving_hand.svg'),
                     ],
                   ),
-                  SizedBox(height: 16),
+                  SizedBox(height:AppSizes.h16),
                   AchievedTasksWidget(
                     totalDoneTasks: totalDoneTasks,
                     totalTask: totalTask,
                     percent: percent,
                   ),
-                  SizedBox(height: 8),
+                  SizedBox(height:AppSizes.ph8 ),
                   HighPriorityTasksWidget(
                     tasks: tasks,
                     onTap: (bool? value, int? index) {
@@ -153,7 +154,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     },
                   ),
                   Padding(
-                    padding: const EdgeInsets.only(top: 24, bottom: 16),
+                    padding:  EdgeInsets.only(top:AppSizes.ph24 , bottom:AppSizes.ph16 ),
                     child: Text(
                       'My Tasks',
                       style: Theme.of(context).textTheme.labelSmall,
@@ -185,7 +186,7 @@ class _HomeScreenState extends State<HomeScreen> {
         ),
       ),
       floatingActionButton: SizedBox(
-        height: 44,
+        height:AppSizes.h44,
         child: FloatingActionButton.extended(
           onPressed: () async {
             final bool? result = await Navigator.push(
@@ -205,7 +206,7 @@ class _HomeScreenState extends State<HomeScreen> {
             'Add New Task',
           ),
           icon: Icon(Icons.add),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(30)),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppSizes.r30)),
         ),
       ),
     );

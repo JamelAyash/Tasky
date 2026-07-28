@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
+import 'package:tasky/core/constanst/app_sizes.dart';
 import 'package:tasky/core/enums/task_item_actions_enum.dart';
 import 'package:tasky/core/services/preferences_manager.dart';
 import 'package:tasky/core/theme/theme_controller.dart';
@@ -25,24 +26,24 @@ class TaskItemWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: 56,
+      height:AppSizes.h56,
       width: double.infinity,
       alignment: Alignment.center,
       decoration: BoxDecoration(
         color: Theme.of(context).colorScheme.primaryContainer,
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(AppSizes.r20),
         border: Border.all(
           color: ThemeController.isDark() ? Colors.transparent : Color(0xFFD1DAD6),
         ),
       ),
       child: Row(
         children: [
-          SizedBox(width: 8),
+          SizedBox(width:AppSizes.pw8),
           CustomCheckBox(
             value: model.isDone,
             onChanged: (bool? value) => onChanged(value),
           ),
-          SizedBox(width: 16),
+          SizedBox(width:AppSizes.pw16),
           Expanded(
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
@@ -59,7 +60,7 @@ class TaskItemWidget extends StatelessWidget {
                     model.taskDescription,
                     style: TextStyle(
                       color: Color(0xFFC6C6C6),
-                      fontSize: 14,
+                      fontSize:AppSizes.sp14,
                       overflow: TextOverflow.ellipsis,
                     ),
                     maxLines: 1,
@@ -142,13 +143,13 @@ class TaskItemWidget extends StatelessWidget {
         return StatefulBuilder(
           builder: (BuildContext context, void Function(void Function()) setState) {
             return Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+              padding:  EdgeInsets.symmetric(horizontal:AppSizes.pw16 , vertical:AppSizes.ph8),
               child: Form(
                 key: key,
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    SizedBox(height: 30),
+                    SizedBox(height:AppSizes.ph30),
                     CustomTextFormField(
                       controller: taskNameController,
                       title: "Task Name",
@@ -160,14 +161,14 @@ class TaskItemWidget extends StatelessWidget {
                         return null;
                       },
                     ),
-                    SizedBox(height: 20),
+                    SizedBox(height:AppSizes.ph20),
                     CustomTextFormField(
                       title: "Task Description",
                       controller: taskDescriptionController,
                       maxLines: 5,
                       hintText: 'Finish onboarding UI and hand off to devs by Thursday.',
                     ),
-                    SizedBox(height: 20),
+                    SizedBox(height:AppSizes.ph20),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
@@ -184,9 +185,9 @@ class TaskItemWidget extends StatelessWidget {
                     ),
                     Spacer(),
                     ElevatedButton.icon(
-                      style: ElevatedButton.styleFrom(
-                        fixedSize: Size(MediaQuery.of(context).size.width, 40),
-                      ),
+                      // style: ElevatedButton.styleFrom(
+                      //   fixedSize: Size(MediaQuery.of(context).size.width, 40),
+                      // ),
                       onPressed: () async {
                         if (key.currentState?.validate() ?? false) {
                           final taskJson = PreferencesManager().getString('tasks');

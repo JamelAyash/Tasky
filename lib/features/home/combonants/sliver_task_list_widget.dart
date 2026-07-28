@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:tasky/core/constanst/app_sizes.dart';
 import 'package:tasky/models/task_model.dart';
 import 'package:tasky/core/componants/task_item_widget.dart';
 
@@ -25,12 +26,12 @@ class SliverTaskListWidget extends StatelessWidget {
             child: Center(
               child: Text(
                 emptyMessage ?? 'No Data',
-                style: TextStyle(color: Colors.white, fontSize: 24),
+                style: TextStyle(color: Colors.white, fontSize:AppSizes.sp24),
               ),
             ),
           )
         : SliverPadding(
-            padding: EdgeInsets.only(bottom: 80),
+            padding: EdgeInsets.only(bottom:AppSizes.ph80),
             sliver: SliverList.separated(
               itemCount: tasks.length,
               itemBuilder: (BuildContext context, int index) {
@@ -46,7 +47,7 @@ class SliverTaskListWidget extends StatelessWidget {
                 );
               },
               separatorBuilder: (BuildContext context, int index) {
-                return SizedBox(height: 8);
+                return SizedBox(height:AppSizes.ph8);
               },
             ),
           );

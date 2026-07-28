@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:tasky/core/constanst/app_sizes.dart';
 import 'package:tasky/core/services/preferences_manager.dart';
 import 'package:tasky/core/widgets/custom_svg_picture.dart';
 import 'package:tasky/core/widgets/custom_text_form_field.dart';
@@ -20,23 +22,23 @@ class WelcomeScreen extends StatelessWidget {
               key: _key,
               child: Column(
                 children: [
-                  SizedBox(height: 16),
+                  SizedBox(height: AppSizes.h16),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       CustomSvgPicture.withoutColor(
                         path: 'assets/images/logo.svg',
-                        height: 42,
-                        width: 42,
+                        height: AppSizes.h42,
+                        width: AppSizes.w42,
                       ),
-                      SizedBox(width: 16),
+                      SizedBox(width: AppSizes.w16),
                       Text(
                         "Tasky",
                         style: Theme.of(context).textTheme.displayMedium,
                       ),
                     ],
                   ),
-                  SizedBox(height: 118),
+                  SizedBox(height:AppSizes.ph100),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
@@ -47,26 +49,26 @@ class WelcomeScreen extends StatelessWidget {
                       CustomSvgPicture.withoutColor(path: "assets/images/waving_hand.svg"),
                     ],
                   ),
-                  SizedBox(height: 8),
+                  SizedBox(height: AppSizes.h8),
                   Text(
                     "Your productivity journey starts here.",
-                    style: Theme.of(context).textTheme.displaySmall!.copyWith(fontSize: 16),
+                    style: Theme.of(context).textTheme.displaySmall!.copyWith(fontSize: AppSizes.sp16)
                   ),
-                  SizedBox(height: 24),
+                  SizedBox(height: AppSizes.ph24),
                   CustomSvgPicture.withoutColor(
                     path: 'assets/images/welcome.svg',
-                    width: 215,
-                    height: 200,
+                    width: AppSizes.w200,
+                    height:  AppSizes.h200,
                   ),
                   Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 16),
+                    padding:  EdgeInsets.symmetric(horizontal: AppSizes.w16),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        SizedBox(height: 24),
+                        SizedBox(height:  AppSizes.ph24 ),
                         CustomTextFormField(
                           controller: controller,
-                          hintText: 'e.g. Sarah Khalid',
+                          hintText: 'e.g. Jamel Ayash',
                           title: "Full Name",
                           validator: (String? value) {
                             if (value == null || value.trim().isEmpty) {
@@ -76,11 +78,8 @@ class WelcomeScreen extends StatelessWidget {
                             return null;
                           },
                         ),
-                        SizedBox(height: 24),
+                        SizedBox(height: AppSizes.ph24 ),
                         ElevatedButton(
-                          style: ElevatedButton.styleFrom(
-                            fixedSize: Size(MediaQuery.of(context).size.width, 40),
-                          ),
                           onPressed: () async {
                             if (_key.currentState?.validate() ?? false) {
                               await PreferencesManager().setString('username', controller.value.text);

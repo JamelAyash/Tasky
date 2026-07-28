@@ -5,10 +5,13 @@ import 'package:tasky/core/theme/light_theme.dart';
 import 'package:tasky/core/theme/theme_controller.dart';
 import 'package:tasky/features/navigation/main_screen.dart';
 import 'package:tasky/features/welcome/welcome_screen.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
+  await ScreenUtil.ensureScreenSize();
   await PreferencesManager().init();
   ThemeController().init();
 
@@ -27,13 +30,18 @@ class MyApp extends StatelessWidget {
     return ValueListenableBuilder<ThemeMode>(
       valueListenable: ThemeController.themeNotifier,
       builder: (context, ThemeMode themeMode, Widget? child) {
-        return MaterialApp(
-          title: 'Tasky App',
-          debugShowCheckedModeBanner: false,
-          theme: lightTheme,
-          darkTheme: darkTheme,
-          themeMode: themeMode,
-          home: username == null ? WelcomeScreen() : MainScreen(),
+        return ScreenUtilInit(
+          designSize: Size(375, 809),
+           minTextAdapt: true,
+           builder: ( context , _){return MaterialApp(
+            title: 'Tasky App',
+            debugShowCheckedModeBanner: false,
+            theme: lightTheme,
+            darkTheme: darkTheme,
+            themeMode: themeMode,
+            home: username == null ? WelcomeScreen() : MainScreen(),
+          ); } 
+         
         );
       },
     );
